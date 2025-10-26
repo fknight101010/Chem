@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار كيمياء تفاعلي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .timer {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- الصفحة الأولى: معلومات الطالب -->
+    <div class="container page active" id="page1">
+        <h1>اختبار كيمياء تفاعلي</h1>
+        <div class="form-group">
+            <label for="studentName">الاسم:</label>
+            <input type="text" id="studentName" placeholder="أدخل اسمك">
+        </div>
+        <div class="form-group">
+            <label for="studentClass">الصف:</label>
+            <select id="studentClass">
+                <option value="">اختر صفك</option>
+                <option value="1">الصف الأول</option>
+                <option value="2">الصف الثاني</option>
+                <option value="3">الصف الثالث</option>
+                <option value="4">الصف الرابع</option>
+                <option value="5">الصف الخامس</option>
+                <option value="6">الصف السادس</option>
+                <option value="7">الصف السابع</option>
+            </select>
+        </div>
+        <div class="btn-container">
+            <button class="btn" id="startTest">بدء الاختبار</button>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-weight: bold;">
+            اختبار كيمياء الباب الثاني - 28 سؤال في 50 دقيقة
+        </p>
+    </div>
+
+    <!-- الصفحة الثانية: الأسئلة -->
+    <div class="container page" id="page2">
+        <h1>اختبار كيمياء تفاعلي</h1>
+        <div class="timer" id="timer">50:00</div>
+        
+        <div id="questionsContainer">
+            <!-- سيتم إضافة الأسئلة هنا عبر JavaScript -->
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="prevBtn" style="display: none;">السابق</button>
+            <button class="btn" id="nextBtn">التالي</button>
+            <button class="btn" id="submitBtn" style="display: none;">إنهاء الاختبار</button>
+        </div>
+    </div>
+
+    <!-- الصفحة الثالثة: النتائج -->
+    <div class="container page" id="page3">
+        <h1>نتائج اختبار الكيمياء</h1>
+        <div id="studentInfo"></div>
+        <div id="scoreContainer" style="text-align: center; margin: 20px 0;">
+            <h2 id="scoreText"></h2>
+        </div>
+        <div id="resultsContainer" class="results">
+            <!-- سيتم عرض النتائج هنا -->
+        </div>
+        <div class="btn-container">
+            <button class="btn" id="restartTest">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <script>
+        // تعريف الأسئلة والإجابات
+        const questions = [
+            {
+                question: "الهدف من استخدام الطريقة العلمية:",
+                options: ["حل المشكلات", "اكتساب المعرفة", "جمع المعلومات"],
+                correctAnswer: 0
+            },
+            {
+                question: "أحد الملاحظات التالية تصنف من البيانات النوعية:",
+                options: ["اللون", "العرض", "الوزن"],
+                correctAnswer: 0
+            },
+            {
+                question: "كل فرضية يتم افتراضها تكون:",
+                options: ["مؤقتة", "صحيحة", "خاطئة"],
+                correctAnswer: 0
+            },
+            {
+                question: "عندما تدعم الفرضية بالتجارب تتحول إلى:",
+                options: ["قانون علمي", "النظرية", "استراتيجية"],
+                correctAnswer: 1
+            },
+            {
+                question: "تفسير مؤقت لظاهرة ما أو حدث تمت ملاحظته:",
+                options: ["القانون العلمي", "النظرية", "الفرضية"],
+                correctAnswer: 2
+            },
+            {
+                question: "المتغير الذي يخطط لتغيره في التجربة:",
+                options: ["المتغير المستقل", "المتغير التابع", "الضابط"],
+                correctAnswer: 0
+            },
+            {
+                question: "مميز يستعمل للمقارنة في التجربة:",
+                options: ["المتغير المستقل", "المتغير التابع", "الضابط"],
+                correctAnswer: 2
+            },
+            {
+                question: "حكم على المعلومات التي يتم الحصول عليها:",
+                options: ["الاستنتاج", "التجربة", "الملاحظة"],
+                correctAnswer: 0
+            },
+            {
+                question: "مجموعة من المشاهدات المشروطة التي تعتبر الفرضية:",
+                options: ["الملاحظة", "التجربة", "النتيجة"],
+                correctAnswer: 1
+            },
+            {
+                question: "يعتبر الشمع مثال على مادة:",
+                options: ["غازية", "صلبة", "سائلة"],
+                correctAnswer: 1
+            },
+            {
+                question: "كلمة تشير إلى الحالة الغازية لمادة توجد بشكل صلب أو سائل في درجات الحرارة العادية:",
+                options: ["الإحراق", "البخار", "الغاز"],
+                correctAnswer: 1
+            },
+            {
+                question: "خاصية يمكن ملاحظتها دون تغير في تركيب العينة:",
+                options: ["الخاصية الفيزيائية", "الخاصية الكيميائية", "الخاصية البلازمية"],
+                correctAnswer: 0
+            },
+            {
+                question: "من الأمثلة على الخواص الفيزيائية المميزة:",
+                options: ["الطول", "الكثافة", "الحجم"],
+                correctAnswer: 1
+            },
+            {
+                question: "يعتبر تكوين الصدا:",
+                options: ["خاصية كيميائية", "خاصية فيزيائية", "خاصية غير مميزة"],
+                correctAnswer: 0
+            },
+            {
+                question: "تفاعلت عينة مقدارها 10 جرام من المغنيسيوم لتكوين 16.6 من أكسيد المغنيسيوم، فأن كمية الأكسجين:",
+                options: ["6.6 جم", "10 جم", "26.6 جم"],
+                correctAnswer: 0
+            },
+            {
+                question: "يعتبر تعطن الخبز مثال على:",
+                options: ["تغير فيزيائي", "تغير كيميائي"],
+                correctAnswer: 1
+            },
+            {
+                question: "تعتبر حشوة الاسنان:",
+                options: ["مركب", "مخلوط"],
+                correctAnswer: 1
+            },
+            {
+                question: "عملية تنتقل فيها المواد الصلبة دون أن تتصهر:",
+                options: ["الترشيح", "الكروماتوغرافيا"],
+                correctAnswer: 1
+            },
+            {
+                question: "طريقة للفصل تؤدي للحصول على مادة ثقيلة من محلولها:",
+                options: ["التبلور", "التقطير"],
+                correctAnswer: 0
+            },
+            {
+                question: "اسطوانة الغوص مصنوعة من مزيج من المعادن تعتبر محلول من نوع:",
+                options: ["صلب - صلب", "سائل - سائل"],
+                correctAnswer: 0
+            },
+            {
+                question: "الأعمدة الرأسية في الجدول الدوري:",
+                options: ["المجموعات", "الدورات"],
+                correctAnswer: 0
+            },
+            {
+                question: "تسمى الصفوف الأفقية في الجدول الدوري:",
+                options: ["العائلات", "المجموعات"],
+                correctAnswer: 1
+            },
+            {
+                question: "في تجربة التحليل الكهربائي للماء تكون:",
+                options: ["كمية الهيدروجين ضعف الأكسجين", "كمية الأكسجين ضعف الهيدروجين"],
+                correctAnswer: 0
+            },
+            {
+                question: "يتفاعل 1 جم من الهيدروجين مع 19 جم فلور، فالنسبة المئوية بالكتلة للهيدروجين في المركب:",
+                options: ["95%", "5%"],
+                correctAnswer: 1
+            },
+            {
+                question: "عينة من مركب مجهول كتلتها 100 جم تحتوي على 20 جم هيدروجين، فالنسبة المئوية للهيدروجين:",
+                options: ["10%", "20%"],
+                correctAnswer: 1
+            },
+            {
+                question: "القانون المستخدم للمقارنة بين CO و CO₂:",
+                options: ["النسب الثابتة", "حفظ الكتلة"],
+                correctAnswer: 0
+            },
+            {
+                question: "النحاس موصل جيد للكهرباء:",
+                options: ["خاصية كيميائية", "خاصية فيزيائية"],
+                correctAnswer: 1
+            },
+            {
+                question: "أول من صمم جدول دورياً للعناصر هو...... و ذلك حسب الكتل الذرية لها:",
+                options: ["بيتري", "مندليف", "جواهام"],
+                correctAnswer: 1
+            }
+        ];
+
+        // متغيرات التطبيق
+        let currentPage = 1;
+        let studentAnswers = new Array(questions.length).fill(null);
+        let timerInterval;
+        let timeLeft = 50 * 60; // 50 دقيقة بالثواني
+
+        // عناصر DOM
+        const pages = document.querySelectorAll('.page');
+        const startTestBtn = document.getElementById('startTest');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const restartTestBtn = document.getElementById('restartTest');
+        const timerElement = document.getElementById('timer');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const studentInfoElement = document.getElementById('studentInfo');
+        const scoreTextElement = document.getElementById('scoreText');
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        // تهيئة التطبيق
+        function init() {
+            // إضافة المستمعين للأحداث
+            startTestBtn.addEventListener('click', startTest);
+            prevBtn.addEventListener('click', goToPrevPage);
+            nextBtn.addEventListener('click', goToNextPage);
+            submitBtn.addEventListener('click', submitTest);
+            restartTestBtn.addEventListener('click', restartTest);
+            
+            // إنشاء عناصر الأسئلة
+            createQuestionElements();
+        }
+
+        // إنشاء عناصر الأسئلة
+        function createQuestionElements() {
+            questions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.id = `question-${index}`;
+                
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = `سؤال ${index + 1}: ${q.question}`;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                q.options.forEach((option, optIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question-${index}`;
+                    input.id = `question-${index}-option-${optIndex}`;
+                    input.value = optIndex;
+                    
+                    input.addEventListener('change', () => {
+                        studentAnswers[index] = parseInt(input.value);
+                    });
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `question-${index}-option-${optIndex}`;
+                    label.textContent = option;
+                    
+                    optionElement.appendChild(input);
+                    optionElement.appendChild(label);
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                questionElement.appendChild(questionNumber);
+                questionElement.appendChild(optionsContainer);
+                questionsContainer.appendChild(questionElement);
+            });
+        }
+
+        // بدء الاختبار
+        function startTest() {
+            const studentName = document.getElementById('studentName').value;
+            const studentClass = document.getElementById('studentClass').value;
+            
+            if (!studentName || !studentClass) {
+                alert('يرجى إدخال الاسم واختيار الصف');
+                return;
+            }
+            
+            // الانتقال إلى صفحة الأسئلة
+            showPage(2);
+            
+            // بدء المؤقت
+            startTimer();
+        }
+
+        // بدء المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // تغيير اللون عندما يقل الوقت عن 10 دقائق
+            if (timeLeft < 600) {
+                timerElement.style.color = '#e74c3c';
+            }
+        }
+
+        // الانتقال إلى الصفحة السابقة
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        }
+
+        // الانتقال إلى الصفحة التالية
+        function goToNextPage() {
+            if (currentPage < 3) {
+                showPage(currentPage + 1);
+            }
+        }
+
+        // إظهار صفحة محددة
+        function showPage(pageNumber) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            currentPage = pageNumber;
+            
+            // تحديث أزرار التنقل
+            updateNavigationButtons();
+        }
+
+        // تحديث أزرار التنقل
+        function updateNavigationButtons() {
+            if (currentPage === 1) {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                submitBtn.style.display = 'none';
+            } else if (currentPage === 2) {
+                prevBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        // تقديم الاختبار
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // حساب النتيجة
+            const score = calculateScore();
+            
+            // عرض النتائج
+            showResults(score);
+            
+            // الانتقال إلى صفحة النتائج
+            showPage(3);
+        }
+
+        // حساب النتيجة
+        function calculateScore() {
+            let correctCount = 0;
+            
+            studentAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            return correctCount;
+        }
+
+        // عرض النتائج
+        function showResults(score) {
+            const studentName = document.getElementById('studentName').value;
+            const studentClass = document.getElementById('studentClass').value;
+            
+            // عرض معلومات الطالب
+            studentInfoElement.innerHTML = `
+                <h2>معلومات الطالب</h2>
+                <p><strong>الاسم:</strong> ${studentName}</p>
+                <p><strong>الصف:</strong> ${studentClass}</p>
+            `;
+            
+            // عرض النتيجة
+            const percentage = (score / questions.length) * 100;
+            scoreTextElement.textContent = `النتيجة: ${score} من ${questions.length} (${percentage.toFixed(1)}%)`;
+            
+            // عرض تفاصيل الإجابات
+            resultsContainer.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                const userAnswer = studentAnswers[index];
+                const isCorrect = userAnswer === q.correctAnswer;
+                
+                if (isCorrect) {
+                    resultItem.classList.add('correct');
+                } else {
+                    resultItem.classList.add('incorrect');
+                }
+                
+                let answerStatus = '';
+                if (userAnswer === null) {
+                    answerStatus = '<span style="color: orange;">لم يتم الإجابة</span>';
+                } else if (isCorrect) {
+                    answerStatus = '<span style="color: green;">إجابة صحيحة</span>';
+                } else {
+                    answerStatus = '<span style="color: red;">إجابة خاطئة</span>';
+                }
+                
+                resultItem.innerHTML = `
+                    <div class="question-number">سؤال ${index + 1}: ${q.question}</div>
+                    <p><strong>إجابتك:</strong> ${userAnswer !== null ? q.options[userAnswer] : 'لم يتم الإجابة'}</p>
+                    <p><strong>الإجابة الصحيحة:</strong> ${q.options[q.correctAnswer]}</p>
+                    <p><strong>الحالة:</strong> ${answerStatus}</p>
+                `;
+                
+                resultsContainer.appendChild(resultItem);
+            });
+        }
+
+        // إعادة الاختبار
+        function restartTest() {
+            // إعادة تعيين المتغيرات
+            studentAnswers = new Array(questions.length).fill(null);
+            timeLeft = 50 * 60;
+            
+            // إعادة تعيين النموذج
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentClass').value = '';
+            
+            // إعادة تعيين الإجابات
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // العودة إلى الصفحة الأولى
+            showPage(1);
+        }
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
